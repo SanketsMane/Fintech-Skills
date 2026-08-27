@@ -1,0 +1,30 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Structure and links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run validator
+        run: ./scripts/validate.sh
+
+      - name: Report size
+        if: always()
+        run: |
+          echo "### Skill library size" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "| Skill | Reference files | Lines |" >> $GITHUB_STEP_SUMMARY
+          echo "| --- | --- | --- |" >> $GITHUB_STEP_SUMMARY
+          for s in fintech-engineer fintech-platform-uiux fintech-audit; do
+            n=$(find "skills/$s/references" -name '*.md' | wc -l | tr -d ' ')
+            l=$(cat "skills/$s"/SKILL.md "skills/$s"/references/*.md | wc -l | tr -d ' ')
+            echo "| $s | $n | $l |" >> $GITHUB_STEP_SUMMARY
+          done

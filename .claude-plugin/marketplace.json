@@ -1,0 +1,13 @@
+{
+  "name": "fintech-claude-skills",
+  "owner": {
+    "name": "fintech-claude-skills contributors"
+  },
+  "plugins": [
+    {
+      "name": "fintech-claude-skills",
+      "source": "./",
+      "description": "Three skills - fintech-engineer, fintech-platform-uiux, fintech-audit - for building and auditing production-grade financial platforms."
+    }
+  ]
+}

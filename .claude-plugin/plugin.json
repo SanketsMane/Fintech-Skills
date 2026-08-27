@@ -1,0 +1,21 @@
+{
+  "name": "fintech-claude-skills",
+  "displayName": "Fintech Claude Skills",
+  "version": "1.0.0",
+  "description": "Production-grade fintech engineering, UI/UX and audit skills for Claude Code. Makes Claude rigorous about financial correctness, security, concurrency, idempotency, auditability and production readiness.",
+  "author": {
+    "name": "fintech-claude-skills contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "fintech",
+    "payments",
+    "wallet",
+    "ledger",
+    "security",
+    "audit",
+    "uiux",
+    "banking",
+    "money"
+  ]
+}
